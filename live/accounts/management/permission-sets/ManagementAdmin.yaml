@@ -1,0 +1,3 @@
+description: Full access to the management account
+session_duration: PT1H
+managed_policies: [AdministratorAccess]

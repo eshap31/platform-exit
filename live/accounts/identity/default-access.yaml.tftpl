@@ -1,0 +1,9 @@
+platform:
+  permission_sets: [PlatformAdmin]
+  groups: [platform-team]
+auditors:
+  permission_sets: [ReadOnly]
+  groups: [auditors]
+admins:
+  permission_sets: [PlatformAdmin]
+  groups: ["${account.name}-admins"]

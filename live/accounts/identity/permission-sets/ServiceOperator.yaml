@@ -1,0 +1,4 @@
+description: Read everything, restart services
+session_duration: PT4H
+managed_policies: [ReadOnlyAccess]
+customer_managed_policies: [SupportCases] # from the catalog's account-defaults module

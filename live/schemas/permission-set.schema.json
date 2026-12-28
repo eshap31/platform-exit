@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "permission-sets/<Name>.yaml",
+  "description": "An inline policy goes in <Name>.json next to it",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["description"],
+  "properties": {
+    "description": { "type": "string", "minLength": 1, "maxLength": 700 },
+    "session_duration": { "type": "string", "pattern": "^PT([1-9]|1[0-2])H$" },
+    "managed_policies": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "customer_managed_policies": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+  }
+}

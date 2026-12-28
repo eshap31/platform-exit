@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "accounts/<name>/account.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "id", "ring"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Same as the folder name" },
+    "id": { "type": ["string", "null"], "pattern": "^[0-9]{12}$", "description": "null creates the account, a known ID imports it" },
+    "email": { "type": "string", "pattern": "^[^@ ]+@[^@ ]+$" },
+    "ou": { "type": "string", "pattern": "^[^/]+(/[^/]+){0,4}$", "description": "Full path of the OU, at most five levels" },
+    "ring": { "enum": ["canary", "nonprod", "prod", "core"] },
+    "status": { "enum": ["active", "closing"] },
+    "access": {
+      "type": "object",
+      "description": "Adds to or changes default-access.yaml.tftpl for this account",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "permission_sets": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "groups": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+        }
+      }
+    },
+    "user_access": {
+      "type": "object",
+      "description": "Management account only: user names by permission set",
+      "additionalProperties": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+    }
+  },
+  "if": { "properties": { "name": { "const": "management" } } },
+  "then": { "not": { "anyOf": [{ "required": ["ou"] }, { "required": ["access"] }, { "required": ["status"] }] } },
+  "else": { "required": ["email", "ou"], "not": { "required": ["user_access"] } }
+}

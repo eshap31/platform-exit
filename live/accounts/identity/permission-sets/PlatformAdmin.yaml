@@ -1,0 +1,3 @@
+description: Full access for the platform team
+session_duration: PT2H
+managed_policies: [AdministratorAccess]

@@ -1,0 +1,10 @@
+# Facts that several accounts share. All values here are examples.
+organization: example # prefix of account aliases, which are unique across AWS
+home_region: eu-west-1
+state_bucket: example-platform-state
+
+platform_account_id: "000000000003" # state bucket and pipeline roles
+log_archive_account_id: "000000000009"
+
+budget_alert_emails: [cloud-costs@example.com]
+permission_set_owner: platform-live # tag on the permission sets managed here
