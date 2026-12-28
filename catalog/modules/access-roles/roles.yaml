@@ -1,0 +1,60 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Roles that the platform pipeline uses in this account
+
+Parameters:
+  PipelineAccountId:
+    Type: String
+    AllowedPattern: "^[0-9]{12}$"
+    Description: Account that holds the pipeline-plan and pipeline-apply roles
+
+Resources:
+  PlanRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: platform-plan
+      Description: Read access for pull request jobs
+      # The condition names the role. A role in Principal would have to exist
+      # already, and would stop working if it were ever recreated.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub "arn:${AWS::Partition}:iam::${PipelineAccountId}:root"
+            Action: sts:AssumeRole
+            Condition:
+              ArnEquals:
+                aws:PrincipalArn: !Sub "arn:${AWS::Partition}:iam::${PipelineAccountId}:role/pipeline-plan"
+      ManagedPolicyArns:
+        - !Sub "arn:${AWS::Partition}:iam::aws:policy/ReadOnlyAccess"
+
+  ApplyRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: platform-apply
+      Description: Write access for jobs on the main branch
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub "arn:${AWS::Partition}:iam::${PipelineAccountId}:root"
+            Action: sts:AssumeRole
+            Condition:
+              ArnEquals:
+                aws:PrincipalArn: !Sub "arn:${AWS::Partition}:iam::${PipelineAccountId}:role/pipeline-apply"
+      # Start wide, and narrow this once the baseline settles.
+      ManagedPolicyArns:
+        - !Sub "arn:${AWS::Partition}:iam::aws:policy/AdministratorAccess"
+      # This only has an effect in the management account. An SCP can't do it,
+      # because SCPs don't apply there.
+      Policies:
+        - PolicyName: keep-accounts
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Deny
+                Action:
+                  - organizations:CloseAccount
+                  - organizations:RemoveAccountFromOrganization
+                Resource: "*"
