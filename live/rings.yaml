@@ -1,0 +1,5 @@
+# Catalog version per ring. A release moves down this list, one pull request each.
+canary: v0.1.0 # sandbox accounts
+nonprod: v0.1.0
+prod: v0.1.0
+core: v0.1.0 # management and identity

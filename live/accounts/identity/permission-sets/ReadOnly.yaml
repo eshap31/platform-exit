@@ -1,0 +1,3 @@
+description: Read-only access
+session_duration: PT8H
+managed_policies: [ReadOnlyAccess]

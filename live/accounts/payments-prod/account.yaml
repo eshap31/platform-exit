@@ -1,0 +1,11 @@
+name: payments-prod
+id: "000000000005"
+email: aws+payments-prod@example.com
+ou: workloads/prod/payments-prod
+ring: prod
+
+# On top of default-access.yaml.tftpl in the identity account.
+access:
+  oncall:
+    permission_sets: [ServiceOperator]
+    groups: [payments-oncall]

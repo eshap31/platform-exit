@@ -1,0 +1,5 @@
+name: identity
+id: "000000000002"
+email: aws+identity@example.com
+ou: infrastructure/identity
+ring: core

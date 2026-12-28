@@ -1,0 +1,7 @@
+name: management
+id: "000000000001"
+ring: core
+
+# AWS advises naming people here instead of groups.
+user_access:
+  ManagementAdmin: [first.admin@example.com, second.admin@example.com]
